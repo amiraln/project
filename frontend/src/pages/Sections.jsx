@@ -5,6 +5,7 @@ import { Async, RichText, TextSection } from "../components/ui.jsx";
 import { PeopleList, SectionPage } from "../components/content.jsx";
 import ParentsDocuments from "../components/ParentsDocuments.jsx";
 import ParentsAdaptation from "../components/ParentsAdaptation.jsx";
+import ParentsDevelopment from "../components/ParentsDevelopment.jsx";
 
 export function About() {
   const { t, tr } = useLang();
@@ -68,6 +69,8 @@ export function Parents({ embedded = false, children }) {
       <ParentsDocuments lang={lang} headingLevel={embedded ? 3 : 2} />
       {/* Рекомендации по адаптации: на главной этапы свёрнуты, на странице «Родителям» — раскрыты */}
       <ParentsAdaptation lang={lang} headingLevel={embedded ? 3 : 2} collapsed={embedded} />
+      {/* Что знает и умеет ребёнок 2 лет: на главной области свёрнуты, на странице «Родителям» — раскрыты */}
+      <ParentsDevelopment lang={lang} headingLevel={embedded ? 3 : 2} collapsed={embedded} />
     </SectionPage>
   );
 }
