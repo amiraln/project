@@ -59,7 +59,15 @@ export const Teachers = () => (
 );
 
 export const Documents = () => <SectionPage slug="documents" docs={["charter", "gos", "rules", "program", "other"]} />;
-export const Education = () => <SectionPage slug="education" docs={["program", "schedule"]} />;
+/* Раздел «Воспитание и обучение»: текст и документы из админки + что знает и умеет ребёнок 2 лет */
+export function Education() {
+  const { lang } = useLang();
+  return (
+    <SectionPage slug="education" docs={["program", "schedule"]}>
+      <ParentsDevelopment lang={lang} headingLevel={2} />
+    </SectionPage>
+  );
+}
 /* Раздел «Родителям» — отдельной страницей и на главной (embedded); children — доп. содержимое главной */
 export function Parents({ embedded = false, children }) {
   const { lang } = useLang();
@@ -69,8 +77,6 @@ export function Parents({ embedded = false, children }) {
       <ParentsDocuments lang={lang} headingLevel={embedded ? 3 : 2} />
       {/* Рекомендации по адаптации: на главной этапы свёрнуты, на странице «Родителям» — раскрыты */}
       <ParentsAdaptation lang={lang} headingLevel={embedded ? 3 : 2} collapsed={embedded} />
-      {/* Что знает и умеет ребёнок 2 лет: на главной области свёрнуты, на странице «Родителям» — раскрыты */}
-      <ParentsDevelopment lang={lang} headingLevel={embedded ? 3 : 2} collapsed={embedded} />
     </SectionPage>
   );
 }
